@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.*
+
+# 本地向量库与运行时数据（体积大、可重建）
+chroma_db/
+chat_history/
+md5/md5.text
+
+# IDE
+.idea/
+.vscode/

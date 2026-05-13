@@ -1,0 +1,20 @@
+项目中各个模块的功能：
+        app_file_upload.py:     知识库更新主程序( streamlit )
+
+        app_qa.py:              项目主程序( streamlit )，启动对话WEB页面
+
+        config_data:            配置文件  (可附加，不可更改)
+
+        file_history.py:        长期会话记忆存储服务
+
+        knowledge_base.py:      知识库更新服务
+
+        rag.py:                 rag核心服务
+
+        vector_stores.py:       向量存储服务
+
+启动服务：
+        从 app_file_upload.py 和 app_qa.py 进入localhost 的 Web 端
+
+        Ctrl + R --> cmd --> d: --> cd <文件目录绝对路径> --> streamlit run app_file_upload.py
+                                                           streamlit run app_qa.py
