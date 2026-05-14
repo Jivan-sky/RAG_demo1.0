@@ -1,3 +1,7 @@
+"""
+功能：
+    项目主程序( streamlit )，启动对话WEB页面
+"""
 
 import time
 from rag import RagService
