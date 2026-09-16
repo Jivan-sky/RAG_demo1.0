@@ -43,5 +43,5 @@ if prompt:
         st.chat_message("assistant").write_stream(capture(res_stream, ai_res_list))
         st.session_state["message"].append({"role": "assistant", "content": "".join(ai_res_list)})
 
-# ["a", "b", "c"]   "".join(list)    -> abc
-# ["a", "b", "c"]   ",".join(list)    -> a,b,c
+# ["a", "b", "c"]  -->  "".join(list)    -> abc
+# ["a", "b", "c"]  -->  ",".join(list)    -> a,b,c

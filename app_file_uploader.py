@@ -36,8 +36,9 @@ uploader_file = st.file_uploader(
 
 # st.session_state():streamlit自带的一个字典，里面传什么自己决定
 # 该字典不会随着页面的刷新而刷新，可以用来保存一些状态信息
-if "service" not in st.session_state:
-    st.session_state["service"] = KnowledgeBaseService()
+# 创建并持久化存储知识库服务实例，确保在 Streamlit 页面刷新时不会重复创建对象。
+if "service" not in st.session_state:       # 检查会话状态
+    st.session_state["service"] = KnowledgeBaseService()    # 创建服务对象
 
 
 if uploader_file is not None:
@@ -53,6 +54,6 @@ if uploader_file is not None:
     text = uploader_file.getvalue().decode("utf-8")
 
     with st.spinner("载入知识库中。。。"):  # 在spinner内的代码执行过程中，会有一个转圈动画
-        time.sleep(1)
+        time.sleep(1)        # 模拟处理延迟（实际项目中可删除）
         result = st.session_state["service"].upload_by_str(text, file_name)
         st.write(result)

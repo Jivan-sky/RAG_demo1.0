@@ -27,13 +27,4 @@ class VectorStoreService:
     # 定义方法：返回向量检索器，方便加入chain
     def get_retriever(self):
         # 参：k表示检索返回相似文档的数量
-        return self.vector_store.as_retriever(serch_kwargs={"k": config.similarity_threshold})
-
-
-
-if __name__ == '__main__':
-    from langchain_community.embeddings import DashScopeEmbeddings
-    retriever = VectorStoreService(DashScopeEmbeddings(model="text-embedding-v4")).get_retriever()
-
-    res = retriever.invoke("我的体重180斤，尺码推荐")
-    print(res)
+        return self.vector_store.as_retriever(search_kwargs={"k": config.similarity_threshold})
