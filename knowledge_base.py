@@ -88,7 +88,6 @@ class KnowledgeBaseService:
             "source": filename,
             # 2025-01-01 10:00:00
             "create_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "operator": "小曹",
         }
 
         self.chroma.add_texts(      # 内容就加载到向量库中了
@@ -97,13 +96,6 @@ class KnowledgeBaseService:
             metadatas=[metadata for _ in knowledge_chunks],
         )
 
-        #
         save_md5(md5_hex)
 
         return "[成功]内容已经成功载入向量库"
-
-
-if __name__ == '__main__':
-    service = KnowledgeBaseService()
-    r = service.upload_by_str("周杰轮222", "testfile")
-    print(r)

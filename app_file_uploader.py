@@ -20,7 +20,6 @@ Streamlit：
 # 导包
 import streamlit as st
 from knowledge_base import KnowledgeBaseService
-import time
 
 # 添加网页标题
 st.title("知识库更新服务")
@@ -54,6 +53,5 @@ if uploader_file is not None:
     text = uploader_file.getvalue().decode("utf-8")
 
     with st.spinner("载入知识库中。。。"):  # 在spinner内的代码执行过程中，会有一个转圈动画
-        time.sleep(1)        # 模拟处理延迟（实际项目中可删除）
         result = st.session_state["service"].upload_by_str(text, file_name)
         st.write(result)
